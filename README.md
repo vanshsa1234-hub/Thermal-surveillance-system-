@@ -14,9 +14,22 @@ The table uses the recorded held-out test runs. E3 metrics were transcribed from
 
 Each results folder contains the original training arguments with cluster paths shortened, the per-epoch training and validation metrics, training time, and selected test plots. Each experiment folder contains its reported best checkpoint under `artifacts/best.pt`. The published checkpoints retain the original model tensors and use relative paths in the saved training metadata. [Checkpoint checksums](SHA256SUMS)
 
+## Colab notebook evaluation results
+
+These results come from the saved outputs of the original Colab notebooks. Each row uses the best checkpoint from its notebook run.
+
+| Notebook experiment | Split | Images | Pedestrian instances | Precision | Recall | mAP@0.50 | mAP@0.50:0.95 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [YOLO11s baseline with DB4 fusion](notebooks/llvip_db4_fusion_and_yolo11_baseline.ipynb) | Validation | 1,202 | 3,336 | 0.9568 | 0.9559 | 0.9813 | 0.6682 |
+| YOLO11s baseline with DB4 fusion | Held-out test | 3,463 | 8,302 | 0.9591 | 0.9042 | 0.9593 | 0.6086 |
+| [YOLOv12s + CBAM with DWT fusion](notebooks/llvip_dwt_fusion_and_yolov12_cbam.ipynb) | Validation | 1,202 | 3,403 | 0.959 | 0.953 | 0.984 | 0.671 |
+| YOLOv12s + CBAM with DWT fusion | Held-out test | 3,463 | 8,302 | 0.9497 | 0.8918 | 0.9560 | 0.6084 |
+
+The YOLOv12s + CBAM validation row uses the final checkpoint validation summary at its printed precision. The same notebook also ran a COCO-format test evaluation with a limit of 100 detections per image. It reported AP@0.50 of 0.951 and AP@0.50:0.95 of 0.607.
+
 ## Reproduce the experiments
 
-The recorded runs used an NVIDIA H100, Python 3.9.18, PyTorch 2.8.0 with CUDA 12.8, and Ultralytics 8.4.208. The scripts select CUDA device 0 for training and test evaluation.
+The E3, E5, and E6 cluster runs used an NVIDIA H100, Python 3.9.18, PyTorch 2.8.0 with CUDA 12.8, and Ultralytics 8.4.208. The scripts select CUDA device 0 for training and test evaluation.
 
 1. Create and activate a Python environment. To match the recorded CUDA setup, install the matching PyTorch and Torchvision builds, then install the experiment dependencies.
 
