@@ -6,11 +6,12 @@ This repository accompanies experiments on pedestrian detection from fused visib
 
 | Experiment | Detector | Precision | Recall | mAP@0.50 | mAP@0.50:0.95 |
 | --- | --- | ---: | ---: | ---: | ---: |
+| [E1](#collaborator-experiment-e1) | ICA-CA, dual-stream RGB and thermal | 0.9666 | 0.9374 | 0.9728 | 0.6300 |
 | [E3](results/E3) | YOLOv12s, CBAM on the P5 neck output | 0.9426 | 0.8768 | 0.9446 | 0.5935 |
 | [E5](results/E5) | YOLO11s, CBAM before detection | 0.9663 | 0.8965 | 0.9630 | 0.6342 |
 | [E6](results/E6) | YOLO11s, four detection scales including P2, with CBAM | 0.9607 | 0.8889 | 0.9570 | 0.6099 |
 
-The table uses the recorded held-out test runs. E3 metrics were transcribed from its test log. E5 and E6 metrics come from their evaluation JSON files. [Full-precision metrics](results/test_summary.csv)
+E1 recorded the highest mAP@0.50 (97.28%), and E5 recorded the highest mAP@0.50:0.95 (63.42%). E1 used paired RGB and thermal inputs under the strict-v3 evaluation protocol. E3, E5, and E6 used DWT-fused inputs and their own evaluation scripts. These are results from the recorded runs. The matched ICAFusion baseline is the direct comparison for E1's channel-attention change. [E1 test summary](https://github.com/Shivam-Singh-Rajawat/ICA-CA-E1-RGB-Thermal-Surveillance/blob/e2df3538d313aabad7698ee85791541052bbe230/evaluation/e1_test_summary.json) · [Full-precision E3, E5, and E6 metrics](results/test_summary.csv)
 
 Each results folder contains the original training arguments with cluster paths shortened, the per-epoch training and validation metrics, training time, and selected test plots. Each experiment folder contains its reported best checkpoint under `artifacts/best.pt`. The published checkpoints retain the original model tensors and use relative paths in the saved training metadata. [Checkpoint checksums](SHA256SUMS)
 
