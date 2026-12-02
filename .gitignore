@@ -1,0 +1,45 @@
+# Python environments and caches
+venv/
+.venv/
+webcam_env/
+ann_env/
+env/
+__pycache__/
+*.py[cod]
+*.cache
+.ipynb_checkpoints/
+
+# Local data and generated outputs
+LLVIP/
+LLVIP_DWT_Fused/
+LLVIP_DB4_Fused/
+datasets/
+runs/
+evaluation/
+*.pt
+*.tar.gz
+*.log
+*.o[0-9]*
+!/*/artifacts/best.pt
+
+# Original notebook exports and archived experiment copies
+/Untitled35 (1).ipynb
+/Untitled46 (3).ipynb
+/E3_YOLOv12_CBAM_Neck/drive_test.pbs
+/E5_YOLO11s_CBAM_Detect_Results/parser_source.txt
+/E6_YOLO11s_CBAM_P2/parser_source.txt
+/E6_YOLO11s_CBAM_P2/submit_e5.sh
+/E6_YOLO11s_CBAM_P2/submit_test_e5.sh
+/E6_YOLO11s_CBAM_P2/test_e5.py
+/E6_YOLO11s_CBAM_P2/train_e5.py
+/E6_YOLO11s_CBAM_P2/yolo11s_cbam_detect_backup.yaml
+/E3_YOLOv12_CBAM_Neck/e3_yolov12_cbam_neck.yaml
+/E3_YOLOv12_CBAM_Neck/preflight.pbs
+/E5_YOLO11s_CBAM_Detect_Results/yolo11s_base.yaml
+/E6_YOLO11s_CBAM_P2/yolo11s_base.yaml
+
+# Local configuration
+.env
+.env.*
+.vscode/
+.idea/
