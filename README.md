@@ -27,6 +27,20 @@ These results come from the saved outputs of the original Colab notebooks. Each 
 
 The YOLOv12s + CBAM validation row uses the final checkpoint validation summary at its printed precision. The same notebook also ran a COCO-format test evaluation with a limit of 100 detections per image. It reported AP@0.50 of 0.951 and AP@0.50:0.95 of 0.607.
 
+## Collaborator experiment E1
+
+[ICA-CA E1](experiments/E1_ICA_CA) is Shivam Singh Rajawat's dual-stream RGB and thermal experiment. It includes the E1 channel-attention model, the matched ICAFusion baseline, and their official LLVIP test evaluation. This Git submodule pins the collaborator's original code and results at commit `e2df353`. [E1 documentation](https://github.com/Shivam-Singh-Rajawat/ICA-CA-E1-RGB-Thermal-Surveillance/blob/e2df3538d313aabad7698ee85791541052bbe230/README.md) · [Official comparison](https://github.com/Shivam-Singh-Rajawat/ICA-CA-E1-RGB-Thermal-Surveillance/blob/e2df3538d313aabad7698ee85791541052bbe230/evaluation/comparison.csv)
+
+From the root of an existing clone, run these commands to check out E1 and download its two Git LFS checkpoints. Together the checkpoints are about 483 MB.
+
+```bash
+git lfs install
+git submodule update --init experiments/E1_ICA_CA
+git -C experiments/E1_ICA_CA lfs pull
+```
+
+Run the E1 setup and evaluation commands from its folder using its own `requirements.txt`.
+
 ## Reproduce the experiments
 
 The E3, E5, and E6 cluster runs used an NVIDIA H100, Python 3.9.18, PyTorch 2.8.0 with CUDA 12.8, and Ultralytics 8.4.208. The scripts select CUDA device 0 for training and test evaluation.
