@@ -6,12 +6,13 @@ This repository accompanies experiments on pedestrian detection from fused visib
 
 | Experiment | Detector | Precision | Recall | mAP@0.50 | mAP@0.50:0.95 |
 | --- | --- | ---: | ---: | ---: | ---: |
+| [E2](#collaborator-experiment-e2) | Dual-stream YOLO11l with P5 residual channel attention | 0.9145 | 0.8418 | 0.9072 | 0.5517 |
 | [E1](#collaborator-experiment-e1) | ICA-CA, dual-stream RGB and thermal | 0.9666 | 0.9374 | 0.9728 | 0.6300 |
 | [E3](results/E3) | YOLOv12s, CBAM on the P5 neck output | 0.9426 | 0.8768 | 0.9446 | 0.5935 |
 | [E5](results/E5) | YOLO11s, CBAM before detection | 0.9663 | 0.8965 | 0.9630 | 0.6342 |
 | [E6](results/E6) | YOLO11s, four detection scales including P2, with CBAM | 0.9607 | 0.8889 | 0.9570 | 0.6099 |
 
-E1 recorded the highest mAP@0.50 (97.28%), and E5 recorded the highest mAP@0.50:0.95 (63.42%). E1 used paired RGB and thermal inputs under the strict-v3 evaluation protocol. E3, E5, and E6 used DWT-fused inputs and their own evaluation scripts. These are results from the recorded runs. The matched ICAFusion baseline is the direct comparison for E1's channel-attention change. [E1 test summary](https://github.com/Shivam-Singh-Rajawat/ICA-CA-E1-RGB-Thermal-Surveillance/blob/e2df3538d313aabad7698ee85791541052bbe230/evaluation/e1_test_summary.json) · [Full-precision E3, E5, and E6 metrics](results/test_summary.csv)
+E1 recorded the highest mAP@0.50 (97.28%), and E5 recorded the highest mAP@0.50:0.95 (63.42%). E1 used the matched strict-v3 protocol. E2 used paired inputs with a different training and preprocessing pipeline. E3, E5, and E6 used DWT-fused inputs and their own evaluation scripts. These are results from the recorded runs. The matched ICAFusion baseline is the direct comparison for E1's channel-attention change. [E1 test summary](https://github.com/Shivam-Singh-Rajawat/RGB-Thermal-Surveillance/blob/658b884c1e8d511b5a11d514108fe6e8d69ad080/ICA-CA-E1/evaluation/e1_test_summary.json) · [E2 test summary](https://github.com/Shivam-Singh-Rajawat/RGB-Thermal-Surveillance/blob/658b884c1e8d511b5a11d514108fe6e8d69ad080/ICA-CA-E2/results/evaluation_50245.mgmt01/official_test.json) · [Full-precision E3, E5, and E6 metrics](results/test_summary.csv)
 
 Each results folder contains the original training arguments with cluster paths shortened, the per-epoch training and validation metrics, training time, and selected test plots. Each experiment folder contains its reported best checkpoint under `artifacts/best.pt`. The published checkpoints retain the original model tensors and use relative paths in the saved training metadata. [Checkpoint checksums](SHA256SUMS)
 
@@ -30,17 +31,23 @@ The YOLOv12s + CBAM validation row uses the final checkpoint validation summary 
 
 ## Collaborator experiment E1
 
-[ICA-CA E1](experiments/E1_ICA_CA) is Shivam Singh Rajawat's dual-stream RGB and thermal experiment. It includes the E1 channel-attention model, the matched ICAFusion baseline, and their official LLVIP test evaluation. This Git submodule pins the collaborator's original code and results at commit `e2df353`. [E1 documentation](https://github.com/Shivam-Singh-Rajawat/ICA-CA-E1-RGB-Thermal-Surveillance/blob/e2df3538d313aabad7698ee85791541052bbe230/README.md) · [Official comparison](https://github.com/Shivam-Singh-Rajawat/ICA-CA-E1-RGB-Thermal-Surveillance/blob/e2df3538d313aabad7698ee85791541052bbe230/evaluation/comparison.csv)
+Shivam Singh Rajawat's paired-input experiments are pinned together at collaborator commit `658b884` in the [ICA-CA submodule](experiments/ICA_CA). The E1 folder includes the matched ICAFusion baseline, evaluation reports, and the two original Git LFS checkpoints. [E1 documentation](https://github.com/Shivam-Singh-Rajawat/RGB-Thermal-Surveillance/blob/658b884c1e8d511b5a11d514108fe6e8d69ad080/ICA-CA-E1/README.md) · [Matched comparison](https://github.com/Shivam-Singh-Rajawat/RGB-Thermal-Surveillance/blob/658b884c1e8d511b5a11d514108fe6e8d69ad080/ICA-CA-E1/evaluation/comparison.csv)
 
-From the root of an existing clone, run these commands to check out E1 and download its two Git LFS checkpoints. Together the checkpoints are about 483 MB.
+From an existing clone, initialize the submodule and retrieve the E1 and ICAFusion checkpoints, about 483 MB combined.
 
 ```bash
 git lfs install
-git submodule update --init experiments/E1_ICA_CA
-git -C experiments/E1_ICA_CA lfs pull
+git submodule update --init experiments/ICA_CA
+git -C experiments/ICA_CA lfs pull
 ```
 
-Run the E1 setup and evaluation commands from its folder using its own `requirements.txt`.
+Run the E1 scripts from `experiments/ICA_CA/ICA-CA-E1` with the requirements in that folder.
+
+## Collaborator experiment E2
+
+E2 uses parallel YOLO11l backbones with cross-attention at P3, P4 and P5 and residual channel attention after P5 fusion. It recorded **90.7248% AP50** and **55.1661% AP50:95** on 3,463 official LLVIP test pairs. Its **65,747,863 parameters** represent a **45.38% reduction** from E1. E2 used different preprocessing and training, so the comparison describes the archived configurations. [E2 documentation](https://github.com/Shivam-Singh-Rajawat/RGB-Thermal-Surveillance/blob/658b884c1e8d511b5a11d514108fe6e8d69ad080/ICA-CA-E2/README.md) · [E2 official test and validation records](https://github.com/Shivam-Singh-Rajawat/RGB-Thermal-Surveillance/tree/658b884c1e8d511b5a11d514108fe6e8d69ad080/ICA-CA-E2/results)
+
+The E2 folder includes model source, training logs, checkpoint-selection records and evaluation code. The archived report identifies the selected epoch-20 checkpoint by SHA-256. The pinned public revision and release assets contain the E1 and ICAFusion weights.
 
 ## Reproduce the experiments
 
